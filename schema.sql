@@ -28,3 +28,10 @@ CREATE TABLE IF NOT EXISTS testimonials (
 );
 
 CREATE INDEX IF NOT EXISTS idx_testimonials_status ON testimonials (status, created_at DESC);
+
+-- Sliding-window rate limit buckets (keyed by SHA-256 hash of client IP + route)
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  window_start INTEGER NOT NULL
+);

@@ -24,6 +24,7 @@ export function ContactSection({
   const [phone, setPhone] = useState('');
   const [service, setService] = useState(SERVICE_OPTIONS[0]);
   const [details, setDetails] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot field for bots
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -85,6 +86,7 @@ export function ContactSection({
           service,
           details: cleanDetails,
           sourcePage,
+          website,
         }),
       });
 
@@ -99,6 +101,7 @@ export function ContactSection({
           setEmail('');
           setPhone('');
           setDetails('');
+          setWebsite('');
           setService(SERVICE_OPTIONS[0]);
           setSubmitting(false);
           return;
@@ -161,7 +164,7 @@ export function ContactSection({
               <a
                 href={whatsappHref}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E9F9EE] text-[#15803D] transition-colors group-hover:bg-[#15803D] group-hover:text-white">
@@ -176,7 +179,7 @@ export function ContactSection({
               <a
                 href={instagramUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDF2F8] text-[#DB2777] transition-colors group-hover:bg-[#DB2777] group-hover:text-white">
@@ -213,7 +216,7 @@ export function ContactSection({
                       <a
                         href={whatsappFollowUp}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-[#15803D] px-6 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
                       >
                         <MessageCircle className="h-4 w-4" />
@@ -231,6 +234,19 @@ export function ContactSection({
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Hidden honeypot field to deter automated spam bots */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor={`inquiry-website-${sourcePage}`}>Website</label>
+                    <input
+                      id={`inquiry-website-${sourcePage}`}
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
                   <div>
                     <label
                       htmlFor={`inquiry-name-${sourcePage}`}

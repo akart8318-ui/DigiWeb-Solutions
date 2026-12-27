@@ -40,6 +40,7 @@ export function TestimonialsPage() {
   const [serviceUsed, setServiceUsed] = useState(SERVICE_OPTIONS[0]);
   const [rating, setRating] = useState(5);
   const [quote, setQuote] = useState('');
+  const [website, setWebsite] = useState(''); // honeypot field for bots
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
@@ -92,6 +93,7 @@ export function TestimonialsPage() {
           serviceUsed,
           rating,
           quote: quote.trim(),
+          website,
         }),
       });
       if (res.ok) {
@@ -103,6 +105,7 @@ export function TestimonialsPage() {
           setClientName('');
           setBusinessName('');
           setQuote('');
+          setWebsite('');
           setRating(5);
           setSubmitting(false);
           return;
@@ -236,6 +239,19 @@ export function TestimonialsPage() {
                 </div>
               ) : (
                 <form onSubmit={handleReviewSubmit} className="space-y-5" noValidate>
+                  {/* Hidden honeypot field to deter automated spam bots */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="rev-website">Website</label>
+                    <input
+                      id="rev-website"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label htmlFor="rev-name" className="block font-display text-sm font-semibold">

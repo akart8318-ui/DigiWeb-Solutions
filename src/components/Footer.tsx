@@ -71,7 +71,7 @@ export function Footer() {
                 <a
                   href={whatsappHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF5A1F]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function Footer() {
                 <a
                   href={instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF5A1F]"
                 >
                   <Instagram className="h-4 w-4 text-[#FF5A1F]" aria-hidden="true" />
