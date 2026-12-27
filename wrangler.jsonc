@@ -2,8 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "digiweb-solutions",
   "main": "worker/index.ts",
-  "compatibility_date": "2026-06-01",
+  "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -14,7 +20,7 @@
     {
       "binding": "DB",
       "database_name": "digiweb-solutions-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "7dd7b50a-f06c-48a3-8d6d-fb93aa26bf3e"
     }
   ],
   "vars": {
