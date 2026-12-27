@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../data/site';
+import { NAV_LINKS, type NavLinkItem } from '../data/site';
 import { BrandLockup } from './BrandMark';
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -13,6 +16,10 @@ export function Header() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -23,38 +30,70 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  const handleNavClick = (item: NavLinkItem) => {
+    setMenuOpen(false);
+    if (item.hash) {
+      if (location.pathname !== '/') {
+        navigate(`/#${item.hash}`);
+      } else {
+        const el = document.getElementById(item.hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+      return;
+    }
+    navigate(item.to);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const isActive = (item: NavLinkItem) => {
+    if (item.hash) return location.pathname === '/' && location.hash === `#${item.hash}`;
+    return location.pathname === item.to;
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-[#14213D]/10 bg-[#F7F4EE]/92 backdrop-blur-xl'
+        scrolled || location.pathname !== '/'
+          ? 'border-b border-[#14213D]/10 bg-[#F7F4EE]/95 backdrop-blur-xl'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="DigiWeb Solutions home" className="shrink-0">
+        <Link
+          to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="DigiWeb Solutions home"
+          className="shrink-0"
+        >
           <BrandLockup tone="light" size="sm" />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-display text-sm font-medium text-[#14213D]/80 transition-colors hover:text-[#FF5A1F]"
+            <button
+              key={link.label}
+              type="button"
+              onClick={() => handleNavClick(link)}
+              className={`font-display text-sm font-medium transition-colors ${
+                isActive(link)
+                  ? 'text-[#FF5A1F]'
+                  : 'text-[#14213D]/80 hover:text-[#FF5A1F]'
+              }`}
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="rounded-full bg-[#14213D] px-5 py-2.5 font-display text-sm font-semibold text-white transition-colors hover:bg-[#FF5A1F]"
           >
             Start a Campaign
-          </a>
+          </Link>
         </div>
 
         <button
@@ -76,22 +115,24 @@ export function Header() {
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-3 font-display text-base font-medium text-[#14213D] transition-colors hover:bg-[#14213D]/5 hover:text-[#FF5A1F]"
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => handleNavClick(link)}
+                className={`rounded-xl px-3 py-3 text-left font-display text-base font-medium transition-colors hover:bg-[#14213D]/5 hover:text-[#FF5A1F] ${
+                  isActive(link) ? 'text-[#FF5A1F]' : 'text-[#14213D]'
+                }`}
               >
                 {link.label}
-              </a>
+              </button>
             ))}
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               onClick={() => setMenuOpen(false)}
               className="mt-3 inline-flex items-center justify-center rounded-full bg-[#FF5A1F] px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#e24610]"
             >
               Start a Campaign
-            </a>
+            </Link>
           </nav>
         </div>
       )}

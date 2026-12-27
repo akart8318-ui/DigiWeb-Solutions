@@ -41,33 +41,46 @@ export interface WorkSample {
   liveUrl?: string;
 }
 
+export interface NavLinkItem {
+  label: string;
+  to: string;
+  hash?: string;
+}
+
 export const SITE_CONFIG = {
   companyName: 'DigiWeb Solutions',
   tagline: 'Digital Marketing & Full-Stack Web Development',
   year: 2026,
-  /** Replace these placeholders with real company details when ready */
   contact: {
-    email: null as string | null,
-    phone: null as string | null,
-    whatsapp: null as string | null,
+    email: 'digiwebsolutions9@gmail.com',
+    phone: '7607161608',
+    phoneDisplay: '+91 7607161608',
+    phoneHref: 'tel:+917607161608',
+    whatsapp: '7307672926',
+    whatsappDisplay: '+91 7307672926',
+    whatsappHref:
+      'https://wa.me/917307672926?text=Hi%20DigiWeb%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project%20or%20campaign.',
     location: null as string | null,
+    instagramHandle: '@digiwebsolutions9',
+    instagramUrl: 'https://www.instagram.com/digiwebsolutions9/',
+    /** Only Instagram is kept as requested (GitHub, LinkedIn, YouTube removed) */
     socials: [
-      { label: 'Instagram', url: null as string | null },
-      { label: 'LinkedIn', url: null as string | null },
-      { label: 'YouTube', url: null as string | null },
-      { label: 'GitHub', url: null as string | null },
+      {
+        label: 'Instagram',
+        handle: '@digiwebsolutions9',
+        url: 'https://www.instagram.com/digiwebsolutions9/',
+      },
     ],
   },
 };
 
-/** Marketing leads the navigation, followed by Creative and Full-Stack Web & AI */
-export const NAV_LINKS = [
-  { label: 'Marketing', href: '#digital-growth' },
-  { label: 'Creative', href: '#creative-suite' },
-  { label: 'Web & AI', href: '#tech-stack' },
-  { label: 'Process', href: '#process' },
-  { label: 'Work', href: '#work' },
-  { label: 'Team', href: '#team' },
+/** Multi-page + home section navigation */
+export const NAV_LINKS: NavLinkItem[] = [
+  { label: 'Marketing', to: '/', hash: 'digital-growth' },
+  { label: 'Web & AI', to: '/', hash: 'tech-stack' },
+  { label: 'About', to: '/about' },
+  { label: 'Testimonials', to: '/testimonials' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export const BRAND_MARK_PARTS = [
@@ -272,7 +285,6 @@ export const WEB_TECH_CATEGORIES: TechCategory[] = [
   },
 ];
 
-/** Digital-first workflow where marketing goals shape the web build */
 export const PROCESS_STAGES = [
   {
     step: '01',
@@ -304,10 +316,6 @@ export const PROCESS_STAGES = [
   },
 ];
 
-/**
- * 9 unique people — ordered with Digital Marketing leadership first,
- * with Aayush highlighted as the dual-team bridge.
- */
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'aayush',
@@ -451,4 +459,27 @@ export const SERVICE_OPTIONS = [
   'SEO, Analytics & Local Visibility',
   'Full-Stack Website & AI Integration',
   'Both Digital Marketing & Website',
+];
+
+export const COMPANY_VALUES = [
+  {
+    title: 'Marketing and code stay aligned',
+    description:
+      'Your ads, landing pages, tracking, and database are planned by one team so leads do not get lost between agencies.',
+  },
+  {
+    title: 'Creative work produced in-house',
+    description:
+      'Video shooting, editing, motion graphics, AI video, Reels management, and brand graphics are handled directly by our specialists.',
+  },
+  {
+    title: 'Honest reporting & tracking',
+    description:
+      'Every campaign is built with GA4, Google Search Console, and conversion tracking so decisions rest on real numbers.',
+  },
+  {
+    title: 'Practical AI & automation',
+    description:
+      'From AI chatbots and OpenAI workflows to CRM, Zapier, and Make automation, we connect tools that save manual follow-up work.',
+  },
 ];

@@ -18,6 +18,10 @@ yarn-error.log*
 pnpm-debug.log*
 *.log
 
+# Cloudflare local state
+.wrangler/
+.dev.vars
+
 # Editor & OS files
 .vscode/
 .idea/
