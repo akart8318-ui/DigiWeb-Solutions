@@ -1,0 +1,16 @@
+{
+  "name": "DigiWeb Solutions",
+  "short_name": "DigiWeb",
+  "description": "Digital Marketing, SEO, Meta Ads, Creative Video, and Full-Stack Web & AI Development.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#14213D",
+  "icons": [
+    {
+      "src": "/logo.jpeg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* Distinctive Editorial Agency Type Pairing */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Official wordmark font matching logo.jpeg */
+  --font-logo: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  /* Official DigiWeb Solutions Brand Palette (from logo.jpeg) */
+  --color-navy: #14213d;
+  --color-navy-deep: #0d1629;
+  --color-navy-soft: #1d2e54;
+  --color-orange: #ff5a1f;
+  --color-orange-deep: #e24610;
+  --color-cream: #f7f4ee;
+  --color-cream-dark: #ece6da;
+  --color-paper: #ffffff;
+  --color-ink-muted: #4a5568;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #f7f4ee;
+  color: #14213d;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #f7f4ee;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Opposite-direction kinetic marquees */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+/* Subtle architectural motifs inspired by the 3-block brand mark */
+.bg-brand-grid-cream {
+  background-image:
+    linear-gradient(to right, rgba(20, 33, 61, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-brand-grid-navy {
+  background-image:
+    linear-gradient(to right, rgba(247, 244, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 244, 238, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-brand-dots-orange {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid #ff5a1f;
+  outline-offset: 3px;
+}
+
+/* Subtle 3D tilt perspective utility */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
