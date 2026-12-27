@@ -1,19 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Instagram, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
+import { Check, Instagram, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SERVICE_OPTIONS, SITE_CONFIG } from '../data/site';
 
 interface FormErrors {
   name?: string;
   contact?: string;
   email?: string;
-}
-
-interface SubmitResult {
-  id: number | null;
-  saved: boolean;
-  emailSent: boolean;
-  fallback: boolean;
-  summary: string;
 }
 
 interface ContactSectionProps {
@@ -25,7 +17,7 @@ interface ContactSectionProps {
 export function ContactSection({
   sourcePage = 'home',
   heading = 'Plan your next campaign or website.',
-  intro = 'Fill out your brief below. Every inquiry is stored in our database and forwarded to digiwebsolutions9@gmail.com so our team can respond promptly.',
+  intro = 'Share a few details about your goals and our team will reply promptly by email, phone, or WhatsApp.',
 }: ContactSectionProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -34,8 +26,9 @@ export function ContactSection({
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState<SubmitResult | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [whatsappFollowUp, setWhatsappFollowUp] = useState<string | null>(null);
 
   const {
     email: companyEmail,
@@ -49,6 +42,7 @@ export function ContactSection({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     const nextErrors: FormErrors = {};
 
     if (!name.trim()) {
@@ -64,90 +58,69 @@ export function ContactSection({
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const summary = [
-      `Inquiry for ${SITE_CONFIG.companyName}`,
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim() || '(not provided)'}`,
-      `Phone: ${phone.trim() || '(not provided)'}`,
+    const cleanName = name.trim();
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
+    const cleanDetails = details.trim();
+
+    const whatsappText = [
+      `Hi DigiWeb Solutions! I just submitted an inquiry.`,
+      `Name: ${cleanName}`,
       `Service: ${service}`,
-      details.trim() ? `Project details: ${details.trim()}` : 'Project details: (none added)',
-    ].join('\n');
+      cleanDetails ? `Details: ${cleanDetails}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     setSubmitting(true);
-    setCopied(false);
 
     try {
       const response = await fetch('/api/inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
+          name: cleanName,
+          email: cleanEmail,
+          phone: cleanPhone,
           service,
-          details: details.trim(),
+          details: cleanDetails,
           sourcePage,
         }),
       });
 
       if (response.ok) {
-        const data = (await response.json()) as {
-          ok?: boolean;
-          id?: number | null;
-          saved?: boolean;
-          emailSent?: boolean;
-        };
+        const data = (await response.json()) as { ok?: boolean };
         if (data.ok) {
-          setResult({
-            id: data.id ?? null,
-            saved: Boolean(data.saved),
-            emailSent: Boolean(data.emailSent),
-            fallback: false,
-            summary,
-          });
+          setSubmittedName(cleanName);
+          setWhatsappFollowUp(
+            `https://wa.me/91${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(whatsappText)}`
+          );
+          setName('');
+          setEmail('');
+          setPhone('');
+          setDetails('');
+          setService(SERVICE_OPTIONS[0]);
           setSubmitting(false);
           return;
         }
       }
+      setSubmitError(
+        `We could not send your inquiry right now. Please message us on WhatsApp or email ${companyEmail}.`
+      );
     } catch {
-      // Fallback gracefully if API/Worker isn't reachable (e.g., local Vite preview)
+      setSubmitError(
+        `Unable to reach the server right now. Please message us on WhatsApp or email ${companyEmail}.`
+      );
     }
 
-    setResult({
-      id: null,
-      saved: false,
-      emailSent: false,
-      fallback: true,
-      summary,
-    });
     setSubmitting(false);
   };
-
-  const handleCopy = async () => {
-    if (!result) return;
-    try {
-      await navigator.clipboard.writeText(result.summary);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  const mailtoUrl = result
-    ? `mailto:${companyEmail}?subject=${encodeURIComponent(
-        `New Inquiry: ${name.trim()} — ${service}`
-      )}&body=${encodeURIComponent(result.summary)}`
-    : `mailto:${companyEmail}`;
-
-  const whatsappBriefUrl = result
-    ? `https://wa.me/91${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(result.summary)}`
-    : whatsappHref;
 
   return (
     <section id="contact" className="bg-[#FFFFFF] py-24 text-[#14213D] sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left column — Real Contact Details */}
+          {/* Left column — Direct Contact Details */}
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-[#FF5A1F]">
               <span className="h-2 w-2 rounded-[2px] bg-[#FF5A1F]" aria-hidden="true" />
@@ -161,7 +134,7 @@ export function ContactSection({
             <div className="mt-10 space-y-5 border-t border-[#14213D]/10 pt-8 text-sm">
               <a
                 href={`mailto:${companyEmail}`}
-                className="group flex items-start gap-3.5 rounded-2xl p-2 -mx-2 transition-colors hover:bg-[#F7F4EE]"
+                className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EB] text-[#FF5A1F] transition-colors group-hover:bg-[#FF5A1F] group-hover:text-white">
                   <Mail className="h-4 w-4" aria-hidden="true" />
@@ -174,7 +147,7 @@ export function ContactSection({
 
               <a
                 href={phoneHref}
-                className="group flex items-start gap-3.5 rounded-2xl p-2 -mx-2 transition-colors hover:bg-[#F7F4EE]"
+                className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF1EB] text-[#FF5A1F] transition-colors group-hover:bg-[#FF5A1F] group-hover:text-white">
                   <Phone className="h-4 w-4" aria-hidden="true" />
@@ -189,7 +162,7 @@ export function ContactSection({
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-start gap-3.5 rounded-2xl p-2 -mx-2 transition-colors hover:bg-[#F7F4EE]"
+                className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E9F9EE] text-[#15803D] transition-colors group-hover:bg-[#15803D] group-hover:text-white">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -204,7 +177,7 @@ export function ContactSection({
                 href={instagramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-start gap-3.5 rounded-2xl p-2 -mx-2 transition-colors hover:bg-[#F7F4EE]"
+                className="group -mx-2 flex items-start gap-3.5 rounded-2xl p-2 transition-colors hover:bg-[#F7F4EE]"
               >
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FDF2F8] text-[#DB2777] transition-colors group-hover:bg-[#DB2777] group-hover:text-white">
                   <Instagram className="h-4 w-4" aria-hidden="true" />
@@ -217,79 +190,42 @@ export function ContactSection({
             </div>
           </div>
 
-          {/* Right inquiry card on Warm Cream */}
+          {/* Right inquiry card */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-[#14213D]/8 bg-[#F7F4EE] p-7 text-[#14213D] sm:p-10">
-              {result ? (
-                <div>
-                  <div
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-display text-sm font-semibold ${
-                      result.saved
-                        ? 'bg-[#E9F9EE] text-[#15803D]'
-                        : 'bg-[#FF5A1F]/14 text-[#e24610]'
-                    }`}
-                  >
-                    <Check className="h-4 w-4" />
-                    <span>
-                      {result.saved
-                        ? result.emailSent
-                          ? `Inquiry #${result.id ?? ''} saved & emailed`
-                          : `Inquiry #${result.id ?? ''} saved to database`
-                        : 'Send directly via WhatsApp or Email'}
-                    </span>
-                  </div>
+              {submittedName ? (
+                <div className="py-4">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9F9EE] text-[#15803D]">
+                    <Check className="h-6 w-6" aria-hidden="true" />
+                  </span>
 
-                  <h3 className="mt-4 font-display text-2xl font-bold">
-                    {result.saved
-                      ? result.emailSent
-                        ? 'Thank you! Your inquiry has been received.'
-                        : 'Your inquiry is safely stored in our database.'
-                      : 'The database endpoint is not connected on this preview.'}
+                  <h3 className="mt-6 font-display text-3xl font-bold tracking-tight text-[#14213D]">
+                    Thank you, {submittedName}!
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-[#4a5568]">
-                    {result.saved
-                      ? result.emailSent
-                        ? `We saved your brief and sent a copy straight to ${companyEmail}. You can also message us on WhatsApp for a faster reply.`
-                        : `Your inquiry is saved in Cloudflare D1. To also send an instant copy directly to ${companyEmail}, tap Email or WhatsApp below (direct auto-email activates once RESEND_API_KEY is added to Cloudflare).`
-                      : `Your brief is ready below—tap Send on WhatsApp or Open in Email to deliver it immediately to ${companyEmail}.`}
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-[#4a5568]">
+                    We&apos;ve received your inquiry. Our team will review your project brief
+                    and get back to you shortly by email, phone, or WhatsApp.
                   </p>
 
-                  <pre className="mt-5 overflow-x-auto rounded-2xl bg-[#14213D] p-5 font-mono-tech text-xs leading-relaxed text-[#F7F4EE]">
-                    {result.summary}
-                  </pre>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={whatsappBriefUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#15803D] px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      <span>Send on WhatsApp</span>
-                    </a>
-                    <a
-                      href={mailtoUrl}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#FF5A1F] px-5 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#e24610]"
-                    >
-                      <Mail className="h-4 w-4" />
-                      <span>Open in Email</span>
-                    </a>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {whatsappFollowUp && (
+                      <a
+                        href={whatsappFollowUp}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#15803D] px-6 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        <span>Chat on WhatsApp</span>
+                      </a>
+                    )}
                     <button
                       type="button"
-                      onClick={handleCopy}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#14213D]/20 bg-white px-5 py-3 font-display text-sm font-semibold text-[#14213D] hover:bg-[#ece6da]"
+                      onClick={() => setSubmittedName(null)}
+                      className="rounded-full border border-[#14213D]/20 bg-white px-6 py-3 font-display text-sm font-semibold text-[#14213D] transition-colors hover:bg-[#ece6da]"
                     >
-                      {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                      <span>{copied ? 'Copied' : 'Copy Brief'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setResult(null)}
-                      className="rounded-full px-4 py-3 font-display text-sm font-medium text-[#4a5568] hover:text-[#14213D]"
-                    >
-                      Submit Another
+                      Send Another Inquiry
                     </button>
                   </div>
                 </div>
@@ -416,6 +352,12 @@ export function ContactSection({
                     />
                   </div>
 
+                  {submitError && (
+                    <p className="text-xs font-medium text-[#e24610]" role="alert">
+                      {submitError}
+                    </p>
+                  )}
+
                   <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
@@ -423,10 +365,10 @@ export function ContactSection({
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF5A1F] px-7 py-3.5 font-display text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#e24610] disabled:opacity-65"
                     >
                       {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                      <span>{submitting ? 'Sending...' : 'Submit Inquiry'}</span>
+                      <span>{submitting ? 'Sending...' : 'Send Inquiry'}</span>
                     </button>
                     <p className="text-xs text-[#4a5568]">
-                      Saves to D1 database & notifies {companyEmail}
+                      We respond by email, phone, or WhatsApp.
                     </p>
                   </div>
                 </form>

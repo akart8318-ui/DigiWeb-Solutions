@@ -20,8 +20,8 @@ export function ContactPage() {
               Let&apos;s build your next campaign or website.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-[#3a455e] sm:text-lg">
-              Reach out by form, email, phone, Business WhatsApp, or Instagram. All form
-              submissions are saved to our database and sent straight to our team inbox.
+              Reach out by form, email, phone, Business WhatsApp, or Instagram. Our team
+              responds promptly to every inquiry.
             </p>
           </div>
         </div>
