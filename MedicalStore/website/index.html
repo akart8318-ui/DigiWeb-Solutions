@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UP FSDA Medical Store Compliance Portal — Live Demo by DigiWeb Solutions</title>
+    <meta
+      name="description"
+      content="Live interactive demo of a UP FSDA-compliant public website for retail medical stores and hospital pharmacies. Includes drug licence, registered pharmacist, weekly stock list, PTR/PTC pricing, admin panel, and printable counter QR standee."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="retail" data-lang="en">
+    <!-- Slim Interactive Demo Control Bar (for client presentations) -->
+    <div class="demo-bar no-print" role="region" aria-label="Live demo controls">
+      <div class="container demo-bar-inner">
+        <div class="demo-brand">
+          <svg viewBox="0 0 88 88" width="22" height="22" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="21" height="21" fill="#FFFFFF" />
+            <rect x="4" y="33.5" width="21" height="21" fill="#FF5A1F" />
+            <rect x="4" y="61" width="21" height="21" fill="#FFFFFF" />
+            <path
+              d="M35 6H45C68.2 6 84 21.8 84 44C84 66.2 68.2 82 45 82H35V61.5H44.5C55.8 61.5 63.5 54.4 63.5 44C63.5 33.6 55.8 26.5 44.5 26.5H35V6Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+          <span class="demo-label" data-i18n="demoLabel">DigiWeb Live Template</span>
+        </div>
+
+        <div class="demo-controls">
+          <div class="segmented" role="group" aria-label="Pharmacy type switcher">
+            <button type="button" class="seg-btn active" id="modeRetailBtn" data-mode-btn="retail">
+              <span data-i18n="modeRetail">Retail Store</span>
+            </button>
+            <button type="button" class="seg-btn" id="modeHospitalBtn" data-mode-btn="hospital">
+              <span data-i18n="modeHospital">Hospital (PTR/PTC)</span>
+            </button>
+          </div>
+
+          <button type="button" class="demo-pill-btn" id="langToggleBtn" aria-label="Toggle language">
+            <span id="langLabel">हिन्दी</span>
+          </button>
+
+          <button type="button" class="demo-admin-btn" id="openAdminTop">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span data-i18n="btnAdmin">Try Admin Panel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Public Header -->
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a href="#top" class="store-brand">
+          <span class="cross-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <rect x="9.5" y="3" width="5" height="18" rx="1.2" />
+              <rect x="3" y="9.5" width="18" height="5" rx="1.2" />
+            </svg>
+          </span>
+          <span class="store-brand-text">
+            <strong id="hdrStoreName">Shree Ganesh Medical Store</strong>
+            <span id="hdrStoreSub" data-i18n="hdrSubRetail">Public Compliance Portal · Sample Demo</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Store sections">
+          <a href="#licence" data-i18n="navLicence">Drug Licence</a>
+          <a href="#pharmacist" data-i18n="navPharmacist">Pharmacist</a>
+          <a href="#stock" data-i18n="navStock">Weekly Stock</a>
+          <a href="#qr-standee" data-i18n="navQR">Counter QR</a>
+          <a href="#faq" data-i18n="navFAQ">Rule FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#qr-standee" class="btn btn-sm btn-outline" data-i18n="btnScanQR">Print QR</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <a href="#licence" data-i18n="navLicence">Drug Licence</a>
+        <a href="#pharmacist" data-i18n="navPharmacist">Pharmacist</a>
+        <a href="#stock" data-i18n="navStock">Weekly Stock</a>
+        <a href="#qr-standee" data-i18n="navQR">Counter QR</a>
+        <a href="#faq" data-i18n="navFAQ">Rule FAQ</a>
+        <button type="button" class="btn btn-primary btn-full" id="openAdminMobile" data-i18n="btnAdmin">Try Admin Panel</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO — Public Opening (3-Second Clarity) -->
+      <section class="hero no-print">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="status-line">
+              <span class="dot-live" aria-hidden="true"></span>
+              <span data-i18n="heroModeTagRetail" id="heroModeTag">UP FSDA Public Compliance Portal</span>
+              <span class="sep">•</span>
+              <span id="heroSampleTag" data-i18n="sampleBadge">Sample Demo Data</span>
+            </div>
+
+            <h1 id="heroStoreTitle">Shree Ganesh Medical Store</h1>
+            <p class="hero-address" id="heroAddress">Shop No. 12, Station Road, Hazratganj, Lucknow, Uttar Pradesh 226001</p>
+            <p class="hero-desc" data-i18n="heroDesc">
+              Publicly displays our Drug Licence, registered pharmacist details, and weekly updated medicine availability for complete transparency at the billing counter.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#stock" class="btn btn-primary" data-i18n="heroBtnStock">Check Medicine Stock</a>
+              <a href="#licence" class="btn btn-secondary" data-i18n="heroBtnLicence">View Drug Licence</a>
+            </div>
+
+            <div class="transparency-note">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span data-i18n="noDeliveryNote">
+                Information-only portal: Online medicine ordering or home delivery is not required under the UP FSDA rule.
+              </span>
+            </div>
+          </div>
+
+          <!-- Architectural Compliance Dossier Card -->
+          <aside class="dossier-card" aria-label="Store compliance summary">
+            <div class="dossier-head">
+              <div>
+                <div class="dossier-title" data-i18n="dossierTitle">Compliance Snapshot</div>
+                <div class="dossier-updated">
+                  <span data-i18n="lastUpdatedLabel">Stock last updated:</span>
+                  <strong id="heroUpdatedAt" class="mono">28 Dec 2026</strong>
+                </div>
+              </div>
+              <span class="check-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+            </div>
+
+            <ul class="dossier-list">
+              <li>
+                <span class="dl-label" data-i18n="dlLicence">Drug Licence (20B / 21B)</span>
+                <span class="dl-val mono" id="cardLicence">UP32 20B 000000</span>
+              </li>
+              <li>
+                <span class="dl-label" data-i18n="dlOwner">Licence Holder (Owner)</span>
+                <span class="dl-val" id="cardOwner">Ramesh Chandra Gupta</span>
+              </li>
+              <li>
+                <span class="dl-label" data-i18n="dlPharmacist">Registered Pharmacist</span>
+                <span class="dl-val" id="cardPharmacist">Rajesh Kumar Verma</span>
+              </li>
+              <li>
+                <span class="dl-label" data-i18n="dlReg">UP Pharmacy Council Reg.</span>
+                <span class="dl-val mono" id="cardReg">UP 000000</span>
+              </li>
+              <li>
+                <span class="dl-label" data-i18n="dlStock">Medicines Listed</span>
+                <span class="dl-val mono" id="cardMedCount">14 Items</span>
+              </li>
+              <li class="hospital-only-row">
+                <span class="dl-label" data-i18n="dlHospital">Hospital PTR &amp; PTC</span>
+                <span class="dl-val accent-text" data-i18n="dlHospitalVal">Publicly Listed</span>
+              </li>
+            </ul>
+
+            <div class="dossier-foot">
+              <button type="button" class="link-btn" id="openAdminDossier" data-i18n="editInAdmin">Edit these details in Admin Panel →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. DRUG LICENCE & OWNER SECTION -->
+      <section id="licence" class="section section-alt no-print">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="secLicenceTitle">Drug Licence &amp; Store Owner Details</h2>
+              <p class="section-sub" data-i18n="secLicenceSub">
+                Verified retail licence numbers and licence holder details displayed publicly for customers and inspecting officers.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline" id="openCertModalBtn" data-i18n="btnViewCert">View Sample Certificate</button>
+          </div>
+
+          <div class="ledger-grid">
+            <div class="ledger-panel">
+              <div class="ledger-row">
+                <span class="l-key" data-i18n="lStoreName">Medical Store Name</span>
+                <span class="l-val strong" id="licStoreName">Shree Ganesh Medical Store</span>
+              </div>
+              <div class="ledger-row">
+                <span class="l-key" data-i18n="lAddress">Complete Shop Address</span>
+                <span class="l-val" id="licAddress">Shop No. 12, Station Road, Hazratganj, Lucknow, Uttar Pradesh 226001</span>
+              </div>
+              <div class="ledger-row">
+                <span class="l-key" data-i18n="lOwner">Licence Holder (Owner)</span>
+                <span class="l-val strong" id="licOwner">Ramesh Chandra Gupta</span>
+              </div>
+              <div class="ledger-row">
+                <span class="l-key" data-i18n="lPhone">Store Contact Number</span>
+                <span class="l-val mono" id="licPhone">+91 98000 00000</span>
+              </div>
+              <div class="ledger-row">
+                <span class="l-key" data-i18n="lHours">Operating Hours</span>
+                <span class="l-val" id="licHours">Mon – Sun, 8:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+
+            <div class="licence-cards">
+              <article class="lic-card">
+                <div class="lic-top">
+                  <span class="lic-form">Form 20B</span>
+                  <span class="lic-tag" data-i18n="samplePlaceholder">Sample</span>
+                </div>
+                <div class="lic-number mono" id="lic20B">UP32 20B 000000</div>
+                <p class="lic-desc" data-i18n="lic20BDesc">Retail sale of drugs other than those specified in Schedules C, C(1) and X.</p>
+                <div class="lic-meta">
+                  <span data-i18n="licValid">Valid till:</span>
+                  <strong class="mono" id="licValidity">31 Dec 2029</strong>
+                </div>
+              </article>
+
+              <article class="lic-card">
+                <div class="lic-top">
+                  <span class="lic-form">Form 21B</span>
+                  <span class="lic-tag" data-i18n="samplePlaceholder">Sample</span>
+                </div>
+                <div class="lic-number mono" id="lic21B">UP32 21B 000000</div>
+                <p class="lic-desc" data-i18n="lic21BDesc">Retail sale of drugs specified in Schedules C and C(1) (excluding Schedule X).</p>
+                <div class="lic-meta">
+                  <span data-i18n="licAuthority">Issued by:</span>
+                  <strong>UP FSDA (Sample)</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. REGISTERED PHARMACIST SECTION -->
+      <section id="pharmacist" class="section no-print">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="secPharmTitle">Assigned Registered Pharmacist</h2>
+              <p class="section-sub" data-i18n="secPharmSub">
+                Name, photo, and UP Pharmacy Council registration number of the qualified pharmacist supervising medicine dispensing.
+              </p>
+            </div>
+          </div>
+
+          <div class="pharmacist-layout">
+            <div class="pharm-photo-frame">
+              <div id="pharmPhotoContainer" class="pharm-photo-inner">
+                <svg viewBox="0 0 180 200" width="160" height="178" fill="none" aria-label="Sample pharmacist avatar placeholder">
+                  <rect width="180" height="200" fill="#E3EFE9" />
+                  <circle cx="90" cy="70" r="34" fill="#9BB8AA" />
+                  <path d="M26 196c6-42 30-66 64-66s58 24 64 66" fill="#FFFFFF" />
+                  <path d="M68 134l22 36 22-36" stroke="#0B6E4F" stroke-width="5" stroke-linejoin="round" fill="none" />
+                  <rect x="114" y="152" width="22" height="18" rx="3" fill="#0B6E4F" opacity="0.2" />
+                  <line x1="125" y1="156" x2="125" y2="166" stroke="#0B6E4F" stroke-width="2.5" />
+                  <line x1="120" y1="161" x2="130" y2="161" stroke="#0B6E4F" stroke-width="2.5" />
+                </svg>
+              </div>
+              <div class="photo-caption" data-i18n="pharmPhotoNote">Replace with live photo in Admin Panel</div>
+            </div>
+
+            <div class="pharm-details">
+              <div class="pharm-verified">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+                <span data-i18n="pharmCouncil">UP State Pharmacy Council · Sample Profile</span>
+              </div>
+
+              <h3 id="pharmName">Rajesh Kumar Verma</h3>
+              <p class="pharm-qual" id="pharmQual">Registered Pharmacist · D.Pharm</p>
+
+              <div class="pharm-metrics">
+                <div class="pm-item">
+                  <span class="pm-label" data-i18n="pmRegLabel">Registration Number</span>
+                  <strong class="mono" id="pharmReg">UP 000000</strong>
+                </div>
+                <div class="pm-item">
+                  <span class="pm-label" data-i18n="pmDutyLabel">Duty Timings</span>
+                  <strong id="pharmDuty">9:00 AM – 8:00 PM</strong>
+                </div>
+                <div class="pm-item">
+                  <span class="pm-label" data-i18n="pmStatusLabel">Dispensing Status</span>
+                  <strong class="emerald-text" data-i18n="pmActive">Assigned &amp; Active</strong>
+                </div>
+              </div>
+
+              <div class="pharm-upload-hint">
+                <button type="button" class="btn btn-outline btn-sm" id="openAdminPharmBtn" data-i18n="btnUploadPharmPhoto">
+                  Upload Real Pharmacist Photo
+                </button>
+                <span data-i18n="instantPreviewNote">Updates instantly on this screen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WEEKLY MEDICINE STOCK & HOSPITAL PTR/PTC DIRECTORY -->
+      <section id="stock" class="section section-alt no-print">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 id="stockSectionTitle" data-i18n="secStockTitle">Weekly Updated Medicine Stock</h2>
+              <p class="section-sub" id="stockSectionSub" data-i18n="secStockSubRetail">
+                Search available medicines updated every week. Toggle Hospital Pharmacy mode at the top to see mandatory PTR &amp; PTC pricing columns.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn" data-i18n="btnExportCSV">Download CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="openAdminStockBtn" data-i18n="btnUpdateStock">Update Stock</button>
+            </div>
+          </div>
+
+          <!-- Hospital Mode Callout Banner -->
+          <div class="hospital-callout" id="hospitalCallout">
+            <div class="hc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V7l8-4v18" />
+                <path d="M19 21V11l-6-4" />
+                <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+              </svg>
+            </div>
+            <div>
+              <strong data-i18n="hcTitle">Hospital Pharmacy Transparency Mode Active</strong>
+              <p data-i18n="hcDesc">
+                Showing Brand Name, Generic Name, Manufacturer Company, Purchase Price (PTR — Price to Retailer), and Patient Price (PTC — Price to Consumer). Prices shown carry an asterisk (*) as sample demo figures — replace with actual billing values in the Admin Panel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Reconciled Summary Strip -->
+          <div class="stock-summary" aria-live="polite">
+            <div class="ss-item">
+              <span class="ss-num mono" id="statTotal">14</span>
+              <span class="ss-lbl" data-i18n="statTotalLbl">Total Listed</span>
+            </div>
+            <div class="ss-item">
+              <span class="ss-num mono emerald-text" id="statInStock">10</span>
+              <span class="ss-lbl" data-i18n="statInLbl">In Stock</span>
+            </div>
+            <div class="ss-item">
+              <span class="ss-num mono amber-text" id="statLowStock">3</span>
+              <span class="ss-lbl" data-i18n="statLowLbl">Low Stock</span>
+            </div>
+            <div class="ss-item">
+              <span class="ss-num mono red-text" id="statOutStock">1</span>
+              <span class="ss-lbl" data-i18n="statOutLbl">Out of Stock</span>
+            </div>
+            <div class="ss-item ss-date">
+              <span class="ss-lbl" data-i18n="lastUpdatedLabel">Stock last updated:</span>
+              <strong class="mono" id="stockUpdatedStamp">28 Dec 2026</strong>
+            </div>
+          </div>
+
+          <!-- Search & Filters -->
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="stockSearch"
+                placeholder="Search brand, generic salt, or company..."
+                aria-label="Search medicines"
+              />
+            </div>
+
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+
+            <select id="statusFilter" aria-label="Filter by stock status">
+              <option value="all">All Status</option>
+              <option value="In Stock">In Stock</option>
+              <option value="Low Stock">Low Stock</option>
+              <option value="Out of Stock">Out of Stock</option>
+            </select>
+
+            <select id="sortSelect" aria-label="Sort medicines">
+              <option value="name">Sort: Brand A–Z</option>
+              <option value="status">Sort: Availability</option>
+              <option value="ptc-asc" class="hospital-sort-opt">Sort: PTC Low–High</option>
+              <option value="ptc-desc" class="hospital-sort-opt">Sort: PTC High–Low</option>
+            </select>
+          </div>
+
+          <div class="table-meta-line">
+            <span id="tableCountText">Showing 14 of 14 medicines</span>
+            <span class="sample-disclaimer" data-i18n="sampleMedNote">Sample demonstration medicine list — update via Admin Panel</span>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="table-wrap">
+            <table class="stock-table" id="stockTable">
+              <thead>
+                <tr>
+                  <th data-i18n="colBrand">Brand Name</th>
+                  <th data-i18n="colGeneric">Generic Name</th>
+                  <th data-i18n="colCompany">Manufacturer</th>
+                  <th data-i18n="colPack">Pack</th>
+                  <th class="col-hospital" data-i18n="colPTR">PTR (Purchase)*</th>
+                  <th class="col-hospital" data-i18n="colPTC">PTC (Patient)*</th>
+                  <th data-i18n="colStatus">Stock Status</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card Stack -->
+          <div class="mobile-stock-list" id="mobileStockList"></div>
+
+          <div class="empty-state" id="stockEmpty" hidden>
+            <p data-i18n="emptyMsg">No medicines match your current search or filter.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn" data-i18n="btnResetFilters">Reset Filters</button>
+          </div>
+
+          <p class="price-footnote" id="hospitalFootnote">
+            *PTR (Price to Retailer) and PTC (Price to Consumer) figures shown in Hospital Pharmacy demo mode are illustrative sample values only. Replace with verified invoice and billing values before going live.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. BILLING COUNTER QR STANDEE -->
+      <section id="qr-standee" class="section">
+        <div class="container">
+          <div class="qr-grid">
+            <div class="qr-copy no-print">
+              <h2 data-i18n="secQRTitle">Printable Billing Counter QR Standee</h2>
+              <p class="section-sub" data-i18n="secQRSub">
+                UP FSDA requires a clear QR code and website link displayed at the billing counter so customers and inspectors can scan and verify details immediately.
+              </p>
+
+              <ul class="qr-checklist">
+                <li>
+                  <span class="chk-dot" aria-hidden="true">✓</span>
+                  <span data-i18n="qrChk1">Real, scannable QR generated offline for your live store URL</span>
+                </li>
+                <li>
+                  <span class="chk-dot" aria-hidden="true">✓</span>
+                  <span data-i18n="qrChk2">Print directly on A5 acrylic standee or sticker in one click</span>
+                </li>
+                <li>
+                  <span class="chk-dot" aria-hidden="true">✓</span>
+                  <span data-i18n="qrChk3">Download high-resolution PNG card ready for your local print shop</span>
+                </li>
+                <li>
+                  <span class="chk-dot" aria-hidden="true">✓</span>
+                  <span data-i18n="qrChk4">Updates automatically if you change Store Name or URL in Admin Panel</span>
+                </li>
+              </ul>
+
+              <div class="qr-url-box">
+                <label for="qrUrlPreview" data-i18n="qrLinkLbl">Public Website Link</label>
+                <div class="qr-url-row">
+                  <input type="text" id="qrUrlPreview" readonly value="https://medical-store-demo.akart8318.workers.dev" />
+                  <button type="button" class="btn btn-outline btn-sm" id="copyUrlBtn" data-i18n="btnCopy">Copy</button>
+                </div>
+              </div>
+
+              <div class="qr-btn-row">
+                <button type="button" class="btn btn-primary" id="printStandeeBtn" data-i18n="btnPrintStandee">Print Counter Standee</button>
+                <button type="button" class="btn btn-secondary" id="downloadQrBtn" data-i18n="btnDownloadQR">Download PNG Card</button>
+              </div>
+            </div>
+
+            <!-- Printable Acrylic Standee Card -->
+            <div class="standee-stage">
+              <div class="standee-card" id="printableStandee">
+                <div class="standee-head">
+                  <div class="standee-cross" aria-hidden="true">+</div>
+                  <div>
+                    <div class="standee-store" id="qrStoreName">Shree Ganesh Medical Store</div>
+                    <div class="standee-sub" id="qrStoreAddr">Hazratganj, Lucknow, UP</div>
+                  </div>
+                </div>
+                <div class="standee-body">
+                  <div class="standee-eyebrow" data-i18n="standeeTop">UP FSDA PUBLIC INFORMATION</div>
+                  <div class="qr-svg-wrap" id="qrSvgWrap"></div>
+                  <div class="standee-scan" data-i18n="standeeScan">Scan to View Store Details</div>
+                  <div class="standee-items" data-i18n="standeeItems">
+                    Drug Licence · Pharmacist Reg. &amp; Photo · Weekly Stock
+                  </div>
+                  <div class="standee-link mono" id="standeeUrlText">medical-store-demo.akart8318.workers.dev</div>
+                </div>
+                <div class="standee-foot">
+                  <span class="mono" id="standeeLicText">DL: UP32 20B 000000 / 21B 000000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. NO ONLINE DELIVERY — FAQ -->
+      <section id="faq" class="section section-alt no-print">
+        <div class="container faq-container">
+          <div class="section-head">
+            <div>
+              <h2 data-i18n="secFAQTitle">UP FSDA Rule — Common Questions</h2>
+              <p class="section-sub" data-i18n="secFAQSub">Straight answers based on the compliance points required for retail and hospital pharmacies in Uttar Pradesh.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary data-i18n="faqQ1">Do medical stores have to sell medicines online or offer home delivery?</summary>
+              <p data-i18n="faqA1">
+                No. The rule is strictly for transparency of store information — not e-commerce. You do not need to take online orders or deliver medicines. Displaying verified licence, pharmacist, and weekly stock information publicly is sufficient.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary data-i18n="faqQ2">How often must the medicine stock list be updated?</summary>
+              <p data-i18n="faqA2">
+                Weekly. Using the built-in Admin Panel included with this website, your staff can toggle availability or update quantities in under two minutes and publish a fresh weekly update timestamp.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary data-i18n="faqQ3">What extra information is mandatory for hospital-premise pharmacies?</summary>
+              <p data-i18n="faqA3">
+                Pharmacies running inside hospital premises must also display each medicine's brand name, generic name, manufacturer company, purchase price (PTR — Price to Retailer), and patient selling price (PTC — Price to Consumer). Try the “Hospital (PTR/PTC)” switch at the top of this page to see it live.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary data-i18n="faqQ4">Where should the QR code and website link be placed?</summary>
+              <p data-i18n="faqA4">
+                At the billing counter in a clear, visible location so any customer can scan it on their phone and immediately inspect your licence, pharmacist details, and weekly medicine stock.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. FOOTER + DIGIWEB SOLUTIONS CLIENT PITCH -->
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-store">
+          <div>
+            <strong id="ftrStoreName">Shree Ganesh Medical Store</strong>
+            <p id="ftrAddress">Shop No. 12, Station Road, Hazratganj, Lucknow, Uttar Pradesh 226001</p>
+            <p class="mono small" id="ftrLicence">Drug Licence (Sample): UP32 20B 000000 · UP32 21B 000000</p>
+          </div>
+          <div class="footer-note">
+            <span data-i18n="ftrDisclaimer">Display-only public compliance portal. No online orders or payment processing. Sample demo data shown.</span>
+          </div>
+        </div>
+
+        <div class="digiweb-pitch">
+          <div class="pitch-left">
+            <div class="pitch-brand">
+              <svg viewBox="0 0 88 88" width="28" height="28" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="21" height="21" fill="#FFFFFF" />
+                <rect x="4" y="33.5" width="21" height="21" fill="#FF5A1F" />
+                <rect x="4" y="61" width="21" height="21" fill="#FFFFFF" />
+                <path
+                  d="M35 6H45C68.2 6 84 21.8 84 44C84 66.2 68.2 82 45 82H35V61.5H44.5C55.8 61.5 63.5 54.4 63.5 44C63.5 33.6 55.8 26.5 44.5 26.5H35V6Z"
+                  fill="#FFFFFF"
+                />
+              </svg>
+              <div>
+                <div class="pitch-kicker" data-i18n="pitchKicker">Get This Complete Website For Your Medical Store</div>
+                <div class="pitch-title">DigiWeb Solutions — Website + Admin Panel + Counter QR Standee</div>
+              </div>
+            </div>
+            <div class="pitch-contact">
+              <a href="mailto:digiwebsolutions9@gmail.com">digiwebsolutions9@gmail.com</a>
+              <span>•</span>
+              <a href="tel:+917607161608">+91 76071 61608</a>
+              <span>•</span>
+              <a href="https://instagram.com/digiwebsolutions9" target="_blank" rel="noopener noreferrer">@digiwebsolutions9</a>
+            </div>
+          </div>
+
+          <div class="pitch-actions">
+            <a
+              class="btn btn-whatsapp"
+              href="https://wa.me/917307672926?text=Hi%20DigiWeb%20Solutions%2C%20I%20saw%20the%20UP%20FSDA%20Medical%20Store%20website%20demo%20and%20want%20this%20for%20my%20store."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="btnWhatsApp"
+            >
+              WhatsApp: +91 73076 72926
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- CERTIFICATE PREVIEW MODAL (Sample) -->
+    <div class="modal-backdrop no-print" id="certModal" hidden role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="certModalTitle" data-i18n="certTitle">Drug Licence Preview (Sample Layout)</h3>
+          <button type="button" class="icon-close" id="closeCertModal" aria-label="Close modal">×</button>
+        </div>
+        <div class="cert-paper">
+          <div class="cert-watermark">SAMPLE DEMO</div>
+          <div class="cert-top">
+            <div class="cert-state">FOOD SAFETY &amp; DRUG ADMINISTRATION, UTTAR PRADESH</div>
+            <div class="cert-form-title">Form 20B &amp; Form 21B — Retail Drug Licence (Preview Slot)</div>
+          </div>
+          <div class="cert-body">
+            <div><strong>Licence Holder:</strong> <span id="certOwner">Ramesh Chandra Gupta</span></div>
+            <div><strong>Firm Name:</strong> <span id="certStore">Shree Ganesh Medical Store</span></div>
+            <div><strong>Premises Address:</strong> <span id="certAddr">Shop No. 12, Station Road, Hazratganj, Lucknow, UP</span></div>
+            <div><strong>Licence Nos.:</strong> <span class="mono" id="certNos">UP32 20B 000000 / UP32 21B 000000</span></div>
+            <div><strong>Valid Until:</strong> <span class="mono" id="certValid">31 Dec 2029</span></div>
+          </div>
+          <p class="cert-foot">This preview shows where your scanned official UP FSDA licence PDF or photo will be linked when your live website is deployed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE OWNER ADMIN PANEL DRAWER -->
+    <div class="drawer-backdrop no-print" id="adminDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <h3 id="adminTitle" data-i18n="adminTitle">Store Owner Admin Panel</h3>
+            <p data-i18n="adminSub">Live local preview — changes update the website immediately</p>
+          </div>
+          <button type="button" class="icon-close" id="closeAdminDrawer" aria-label="Close admin panel">×</button>
+        </div>
+
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" class="dtab active" data-tab="tabStore" role="tab" aria-selected="true" data-i18n="tabStore">Store &amp; Licence</button>
+          <button type="button" class="dtab" data-tab="tabPharm" role="tab" aria-selected="false" data-i18n="tabPharm">Pharmacist</button>
+          <button type="button" class="dtab" data-tab="tabStock" role="tab" aria-selected="false" data-i18n="tabStock">Weekly Stock</button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Tab 1: Store & Licence -->
+          <div class="tab-pane active" id="tabStore">
+            <form id="storeForm" class="admin-form">
+              <label>
+                <span>Store Mode</span>
+                <select id="admMode">
+                  <option value="retail">Retail Medical Store</option>
+                  <option value="hospital">Hospital Pharmacy (shows PTR &amp; PTC)</option>
+                </select>
+              </label>
+              <label>
+                <span>Medical Store Name</span>
+                <input type="text" id="admStoreName" required />
+              </label>
+              <label>
+                <span>Full Shop Address</span>
+                <textarea id="admAddress" rows="2" required></textarea>
+              </label>
+              <div class="form-row-2">
+                <label>
+                  <span>Form 20B Licence No.</span>
+                  <input type="text" id="admLic20B" required />
+                </label>
+                <label>
+                  <span>Form 21B Licence No.</span>
+                  <input type="text" id="admLic21B" required />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  <span>Licence Holder (Owner)</span>
+                  <input type="text" id="admOwner" required />
+                </label>
+                <label>
+                  <span>Valid Till</span>
+                  <input type="text" id="admValidity" placeholder="31 Dec 2029" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label>
+                  <span>Store Phone</span>
+                  <input type="text" id="admPhone" />
+                </label>
+                <label>
+                  <span>Opening Hours</span>
+                  <input type="text" id="admHours" />
+                </label>
+              </div>
+              <label>
+                <span>Live Website URL (regenerates Counter QR!)</span>
+                <input type="url" id="admUrl" placeholder="https://yourstore.com" />
+              </label>
+              <button type="submit" class="btn btn-primary btn-full">Save Store &amp; Licence Details</button>
+            </form>
+          </div>
+
+          <!-- Tab 2: Pharmacist -->
+          <div class="tab-pane" id="tabPharm">
+            <form id="pharmForm" class="admin-form">
+              <label>
+                <span>Pharmacist Full Name</span>
+                <input type="text" id="admPharmName" required />
+              </label>
+              <label>
+                <span>Qualification &amp; Title</span>
+                <input type="text" id="admPharmQual" placeholder="Registered Pharmacist · D.Pharm" />
+              </label>
+              <div class="form-row-2">
+                <label>
+                  <span>UP Pharmacy Council Reg. No.</span>
+                  <input type="text" id="admPharmReg" required />
+                </label>
+                <label>
+                  <span>Duty Hours</span>
+                  <input type="text" id="admPharmDuty" placeholder="9:00 AM – 8:00 PM" />
+                </label>
+              </div>
+              <label class="file-upload-box">
+                <span>Upload Real Pharmacist Photo (JPG/PNG)</span>
+                <input type="file" id="admPharmPhoto" accept="image/*" />
+                <small>Saved locally in your browser for instant client demos</small>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="removePhotoBtn">Remove Uploaded Photo</button>
+              <button type="submit" class="btn btn-primary btn-full">Save Pharmacist Details</button>
+            </form>
+          </div>
+
+          <!-- Tab 3: Weekly Stock -->
+          <div class="tab-pane" id="tabStock">
+            <div class="publish-box">
+              <div>
+                <strong data-i18n="pubTitle">Ready to publish this week's stock?</strong>
+                <p data-i18n="pubSub">Updates the public “Stock last updated” timestamp across the site.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="publishWeeklyBtn" data-i18n="btnPublish">Publish Weekly Update</button>
+            </div>
+
+            <form id="addMedForm" class="admin-form add-med-box">
+              <h4 data-i18n="addMedTitle">Add New Medicine</h4>
+              <div class="form-row-2">
+                <input type="text" id="newBrand" placeholder="Brand Name" required />
+                <input type="text" id="newGeneric" placeholder="Generic Salt" required />
+              </div>
+              <div class="form-row-2">
+                <input type="text" id="newCompany" placeholder="Manufacturer" required />
+                <input type="text" id="newPack" placeholder="Pack (e.g. 10 Tabs)" required />
+              </div>
+              <div class="form-row-3">
+                <select id="newCategory">
+                  <option value="Fever & Pain">Fever &amp; Pain</option>
+                  <option value="Acidity & Gastro">Acidity &amp; Gastro</option>
+                  <option value="Allergy">Allergy</option>
+                  <option value="Diabetes">Diabetes</option>
+                  <option value="BP & Heart">BP &amp; Heart</option>
+                  <option value="Antibiotics">Antibiotics</option>
+                  <option value="Vitamins">Vitamins</option>
+                </select>
+                <input type="number" step="0.01" min="0" id="newPTR" placeholder="PTR ₹" />
+                <input type="number" step="0.01" min="0" id="newPTC" placeholder="PTC ₹" />
+              </div>
+              <div class="form-row-2">
+                <select id="newStatus">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+                <button type="submit" class="btn btn-secondary">Add Medicine</button>
+              </div>
+            </form>
+
+            <div class="admin-stock-head">
+              <h4>Current List (<span id="admStockCount">0</span>)</h4>
+              <small>Click status pill to cycle</small>
+            </div>
+            <div class="admin-stock-list" id="adminStockList"></div>
+          </div>
+        </div>
+
+        <div class="drawer-foot">
+          <button type="button" class="link-btn danger-link" id="resetDemoBtn" data-i18n="btnRestore">Restore Sample Demo Data</button>
+          <button type="button" class="btn btn-outline btn-sm" id="doneAdminBtn" data-i18n="btnDone">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast no-print" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="qr.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

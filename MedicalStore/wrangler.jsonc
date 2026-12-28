@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "medical-store-demo",
+  "compatibility_date": "2026-12-28",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": "./website",
+    "not_found_handling": "single-page-application"
+  }
+}
